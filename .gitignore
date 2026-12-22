@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+dist-ssr/
+
+# Local environment & secrets (NEVER commit real keys)
+.env
+.env.local
+.env.*.local
+*.local
+
+# Netlify local state
+.netlify/
+
+# Logs & OS files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db

@@ -1,0 +1,239 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Expose CSS variables to Tailwind utility classes seamlessly */
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-surface-elevated: var(--bg-elevated);
+  --color-surface-muted: var(--bg-muted);
+  --color-sidebar: var(--bg-sidebar);
+  --color-border-subtle: var(--border-subtle);
+  --color-border-strong: var(--border-strong);
+
+  --color-ink-primary: var(--text-primary);
+  --color-ink-secondary: var(--text-secondary);
+  --color-ink-muted: var(--text-muted);
+
+  --color-brand: var(--brand-primary);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-border: var(--brand-border);
+  --color-brand-text: var(--brand-text);
+
+  --color-amber-soft: var(--amber-soft);
+  --color-amber-border: var(--amber-border);
+  --color-amber-text: var(--amber-text);
+
+  --color-green-soft: var(--green-soft);
+  --color-green-border: var(--green-border);
+  --color-green-text: var(--green-text);
+
+  --color-red-soft: var(--red-soft);
+  --color-red-border: var(--red-border);
+  --color-red-text: var(--red-text);
+}
+
+/* ==========================================================================
+   DARK THEME — Deep Navy Academic Operations Control Centre
+   ========================================================================== */
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg-canvas: #080d17;
+  --bg-surface: #0e1523;
+  --bg-elevated: #141e30;
+  --bg-muted: #111929;
+  --bg-sidebar: #0b111d;
+  --bg-header: rgba(8, 13, 23, 0.86);
+  --bg-glass: rgba(14, 21, 35, 0.78);
+  --bg-input: #090e19;
+  --bg-overlay: rgba(2, 6, 16, 0.72);
+
+  --border-subtle: rgba(148, 163, 184, 0.14);
+  --border-strong: rgba(148, 163, 184, 0.24);
+
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #8fa3be;
+  --text-on-brand: #ffffff;
+
+  --brand-primary: #2563eb;
+  --brand-hover: #3b82f6;
+  --brand-soft: rgba(59, 130, 246, 0.13);
+  --brand-border: rgba(59, 130, 246, 0.34);
+  --brand-text: #93c5fd;
+
+  --amber-soft: rgba(245, 158, 11, 0.13);
+  --amber-border: rgba(245, 158, 11, 0.36);
+  --amber-text: #fcd34d;
+  --amber-solid: #f59e0b;
+
+  --green-soft: rgba(16, 185, 129, 0.13);
+  --green-border: rgba(16, 185, 129, 0.35);
+  --green-text: #6ee7b7;
+  --green-solid: #10b981;
+
+  --red-soft: rgba(239, 68, 68, 0.13);
+  --red-border: rgba(239, 68, 68, 0.38);
+  --red-text: #fca5a5;
+  --red-solid: #ef4444;
+
+  --grid-line: rgba(148, 163, 184, 0.045);
+  --hero-gradient: radial-gradient(ellipse 75% 45% at 50% -15%, rgba(37, 99, 235, 0.12), transparent);
+  --banner-scrim: linear-gradient(95deg, rgba(8, 13, 23, 0.96) 0%, rgba(8, 13, 23, 0.88) 52%, rgba(8, 13, 23, 0.42) 100%);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 24px -16px rgba(0, 0, 0, 0.65);
+  --shadow-elevated: 0 12px 32px -12px rgba(0, 0, 0, 0.72);
+  --scrollbar-track: #080d17;
+  --scrollbar-thumb: #1e293b;
+  --scrollbar-thumb-hover: #334155;
+}
+
+/* ==========================================================================
+   LIGHT THEME — Crisp Off-White & Soft Blue Academic Control Centre
+   Intentionally designed (not an inverted dark palette)
+   ========================================================================== */
+[data-theme="light"] {
+  color-scheme: light;
+
+  --bg-canvas: #f5f7fb;
+  --bg-surface: #ffffff;
+  --bg-elevated: #edf2fa;
+  --bg-muted: #f1f5fb;
+  --bg-sidebar: #ffffff;
+  --bg-header: rgba(245, 247, 251, 0.88);
+  --bg-glass: rgba(255, 255, 255, 0.86);
+  --bg-input: #f8fafd;
+  --bg-overlay: rgba(15, 23, 42, 0.44);
+
+  --border-subtle: #e1e8f2;
+  --border-strong: #c8d4e5;
+
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #526580;
+  --text-on-brand: #ffffff;
+
+  --brand-primary: #1d4ed8;
+  --brand-hover: #1e40af;
+  --brand-soft: #e6efff;
+  --brand-border: #b8d0fc;
+  --brand-text: #1d4ed8;
+
+  --amber-soft: #fef6e4;
+  --amber-border: #f3c969;
+  --amber-text: #92400e;
+  --amber-solid: #d97706;
+
+  --green-soft: #e8f7f0;
+  --green-border: #9bdcc0;
+  --green-text: #065f46;
+  --green-solid: #059669;
+
+  --red-soft: #fdeeee;
+  --red-border: #f5b4b4;
+  --red-text: #991b1b;
+  --red-solid: #dc2626;
+
+  --grid-line: rgba(30, 58, 138, 0.045);
+  --hero-gradient: radial-gradient(ellipse 75% 45% at 50% -15%, rgba(29, 78, 216, 0.06), transparent);
+  --banner-scrim: linear-gradient(95deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.9) 50%, rgba(255, 255, 255, 0.25) 100%);
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 6px 20px -12px rgba(15, 23, 42, 0.08);
+  --shadow-elevated: 0 14px 36px -14px rgba(15, 23, 42, 0.14);
+  --scrollbar-track: #f1f5fb;
+  --scrollbar-thumb: #cbd5e1;
+  --scrollbar-thumb-hover: #94a3b8;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+    transition: background-color 0.22s ease, color 0.22s ease;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    background-image: var(--hero-gradient);
+    background-repeat: no-repeat;
+    color: var(--text-primary);
+    min-height: 100vh;
+    overflow-x: hidden;
+    transition: background-color 0.22s ease, color 0.22s ease;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--brand-primary);
+    outline-offset: 2px;
+  }
+
+  button:not(:disabled),
+  a[href] {
+    cursor: pointer;
+  }
+}
+
+/* Surface utilities */
+.cr-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+}
+
+.cr-card-elevated {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+}
+
+.cr-glass {
+  background-color: var(--bg-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.ops-grid-bg {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Custom scrollbar matching active theme */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
